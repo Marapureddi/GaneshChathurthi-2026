@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ganesh Chaturthi 2026</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden}iframe{display:block;width:100%;height:100%;border:0}</style></head>
+<body><iframe id="portalFrame" src="portal.html" title="Ganesh Chaturthi 2026 community portal"></iframe>
+<script>
+const frame=document.getElementById("portalFrame");
+frame.addEventListener("load",()=>{
+  const win=frame.contentWindow,doc=frame.contentDocument,style=doc.createElement("style");
+  style.textContent=`#finance .finance-content{max-width:1400px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}#finance .stats,#finance .notice{grid-column:1/-1}#finance .section{margin-top:0;min-width:0}#finance .stat.balance.positive strong{color:#2f7259}#finance .stat.balance.negative strong{color:#a72c2c}@media(max-width:900px){#finance .finance-content{grid-template-columns:1fr}#finance .stats,#finance .notice{grid-column:auto}}`;
+  doc.head.appendChild(style);
+  const updateBalance=()=>{const value=doc.getElementById("balance");if(!value)return;const amount=Number(value.textContent.replace(/[^0-9.-]/g,""))||0,card=value.closest(".stat");card.classList.toggle("positive",amount>=0);card.classList.toggle("negative",amount<0)};
+  const attach=()=>{const balance=doc.getElementById("balance");if(!balance){win.setTimeout(attach,20);return}new win.MutationObserver(updateBalance).observe(balance,{childList:true,characterData:true,subtree:true});doc.querySelectorAll(".portal-nav button").forEach(button=>button.addEventListener("click",()=>win.setTimeout(updateBalance,0)));updateBalance()};
+  attach();
+});
+</script></body></html>

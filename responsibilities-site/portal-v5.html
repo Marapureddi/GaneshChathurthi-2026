@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ganesh Chaturthi 2026</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden}iframe{display:block;width:100%;height:100%;border:0}</style></head>
+<body>
+<iframe id="portal" src="portal-v3.html" title="Ganesh Chaturthi 2026 community portal"></iframe>
+<script>
+const frame=document.getElementById("portal");
+frame.addEventListener("load",()=>{
+  const win=frame.contentWindow,doc=frame.contentDocument;
+  const style=doc.createElement("style");
+  style.textContent=`
+    #poll .poll-option{display:block!important;position:relative!important;min-width:0!important}
+    #poll .poll-option>input{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;margin:0!important;pointer-events:none!important}
+    #poll .poll-card{display:block!important;box-sizing:border-box!important;width:100%!important;min-height:140px!important;height:100%!important;border:2px solid var(--border)!important;border-radius:12px!important;padding:20px!important;background:#fff!important}
+    #poll .poll-card span,#poll .poll-card strong,#poll .poll-card small{display:block!important;position:static!important;width:auto!important;height:auto!important;border:0!important}
+    #poll .poll-option input:checked+.poll-card{border-color:var(--orange)!important;background:#fff7ea!important;box-shadow:0 0 0 1px var(--orange)!important}
+    #poll .result-top{display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:14px!important}
+    #poll .result-top>div{display:block!important;min-width:0!important}
+    #poll .result-top>div>span,#poll .result-top>div>strong{display:block!important;position:static!important;width:auto!important}
+    #poll .result-top>div>span{margin:0 0 6px!important}
+    #poll .result-top>span{display:block!important;flex:0 0 auto!important}
+    #poll .result-top strong{font-size:34px!important;line-height:1.1!important;margin:0!important}
+    #poll .voter-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;align-items:center!important}
+    #poll .change-vote{border:1px solid #c8a7a1!important;background:transparent!important;color:var(--maroon)!important;border-radius:7px!important;padding:6px 10px!important;font-weight:600!important;cursor:pointer!important}
+    #poll .vote-message.editing{color:var(--orange)!important;font-weight:600!important}
+    @media(max-width:650px){#poll .poll-card{min-height:120px!important}#poll .voter-row{grid-template-columns:1fr auto!important}#poll .voter-row>span:nth-child(2){grid-column:1!important}}
+  `;
+  doc.head.appendChild(style);
+  const decorateVotes=()=>{
+    doc.querySelectorAll("#voterList .voter-row").forEach(row=>{
+      if(row.querySelector(".change-vote"))return;
+      const name=row.children[0]?.textContent.trim(),choice=row.children[1]?.textContent.trim();
+      if(!name)return;
+      const button=doc.createElement("button");button.type="button";button.className="change-vote";button.textContent="Change vote";button.dataset.voter=name;button.dataset.choice=choice?.includes("14")?"sep14":"sep18";row.appendChild(button);
+    });
+  };
+  const voterList=doc.getElementById("voterList");
+  if(voterList)new win.MutationObserver(decorateVotes).observe(voterList,{childList:true,subtree:true});
+  doc.addEventListener("click",event=>{
+    const button=event.target.closest(".change-vote");if(!button)return;
+    const nameInput=doc.getElementById("voterName"),radio=doc.querySelector(`input[name="choice"][value="${button.dataset.choice}"]`),message=doc.getElementById("voteMessage");
+    nameInput.value=button.dataset.voter;if(radio)radio.checked=true;
+    message.textContent="Select your preferred option and submit to update your vote.";message.classList.add("editing");
+    doc.getElementById("pollForm").scrollIntoView({behavior:"smooth",block:"center"});nameInput.focus();
+  });
+  const pollForm=doc.getElementById("pollForm");if(pollForm)pollForm.addEventListener("submit",()=>doc.getElementById("voteMessage")?.classList.remove("editing"));
+  doc.querySelectorAll(".portal-nav button").forEach(button=>button.addEventListener("click",()=>win.setTimeout(decorateVotes,0)));
+  decorateVotes();
+});
+</script>
+</body>
+</html>

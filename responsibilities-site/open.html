@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ganesh Chaturthi 2026 community responsibilities">
+  <title>Ganesh Chaturthi 2026 · Responsibilities</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#top"><span class="brand-mark">ॐ</span><span><strong>Ganesh Chaturthi</strong><small>Community celebration · 2026</small></span></a>
+    <button id="loginButton" class="hidden" aria-hidden="true">Editor login</button>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div><p class="eyebrow">COMMUNITY CELEBRATION</p><h1>Ganesh Chaturthi 2026</h1><p class="hero-copy">Together, we plan and share the responsibilities for a joyful three-day celebration.</p></div>
+      <div class="event-facts"><div><span>Event days</span><strong>September 18–20, 2026</strong></div><div><span>Family contribution</span><strong>$90 per family</strong></div></div>
+    </section>
+    <section class="content">
+      <div id="editorNotice" class="editor-notice">Everyone can add or update responsibilities. Changes are saved in this browser.</div>
+      <div class="section-heading">
+        <div><p class="eyebrow">WHO IS DOING WHAT</p><h2>Responsibilities</h2><p>Each responsibility can have one or more community members assigned.</p></div>
+        <div class="editor-actions editor-only"><button class="outline-button" data-open="people">Manage people</button><button class="primary-button" data-open="task">+ Add task</button></div>
+      </div>
+      <div class="toolbar"><label>Search responsibilities<input id="searchInput" type="search" placeholder="Task, category or person"></label><label>Status<select id="statusFilter"><option value="All">All statuses</option><option>Not Started</option><option>In Progress</option><option>Waiting</option><option>Done</option></select></label></div>
+      <div id="taskList" class="task-list"></div>
+    </section>
+  </main>
+  <dialog id="dialog"><form id="dialogForm"><div class="dialog-heading"><h2 id="dialogTitle"></h2><button type="button" class="close-button" data-close aria-label="Close">×</button></div><div id="dialogContent"></div><p id="formError" class="error" role="alert"></p><div class="dialog-actions"><button type="button" class="outline-button" data-close>Cancel</button><button id="saveButton" type="submit" class="primary-button">Save</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>sessionStorage.setItem("ganeshResponsibilitiesEditor","true");</script>
+  <script src="app.js"></script>
+</body>
+</html>
