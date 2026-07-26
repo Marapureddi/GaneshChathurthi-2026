@@ -26,7 +26,7 @@ jobs:
         run: |
           mkdir _site
           cp -R responsibilities-site/. _site/
-          cp responsibilities-site/portal-v7.html _site/index.html
+          cp responsibilities-site/portal-v8.html _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
