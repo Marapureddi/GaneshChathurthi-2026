@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ganesh Chaturthi 2026 community celebration announcement and participation information.">
+  <title>Ganesh Chaturthi 2026 · Community Update</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon: #761f2c;
+      --maroon-dark: #4c111d;
+      --saffron: #de7a24;
+      --gold: #efb64d;
+      --cream: #fff9ed;
+      --paper: rgba(255, 253, 247, .96);
+      --ink: #34231f;
+      --muted: #725f58;
+      --line: #ead9c2;
+      --green: #49704e;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "DM Sans", system-ui, sans-serif;
+      line-height: 1.7;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(239, 182, 77, .22), transparent 26rem),
+        radial-gradient(circle at 91% 20%, rgba(222, 122, 36, .16), transparent 25rem),
+        linear-gradient(145deg, #4c111d 0, #7d2430 38%, #a7432d 72%, #d67627 100%);
+    }
+
+    body::before {
+      content: "ॐ";
+      position: fixed;
+      top: -80px;
+      right: -30px;
+      color: rgba(255,255,255,.045);
+      font: 400 360px/1 serif;
+      pointer-events: none;
+    }
+
+    .page {
+      width: min(920px, calc(100% - 32px));
+      margin: 42px auto;
+      overflow: hidden;
+      border: 1px solid rgba(255, 229, 169, .55);
+      border-radius: 24px;
+      background: var(--paper);
+      box-shadow: 0 28px 80px rgba(42, 5, 12, .34);
+    }
+
+    .hero {
+      position: relative;
+      padding: 58px 52px 48px;
+      color: white;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% -20%, rgba(255, 220, 133, .3), transparent 55%),
+        linear-gradient(120deg, var(--maroon-dark), var(--maroon) 62%, #9f392a);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--saffron), var(--gold), var(--saffron));
+    }
+
+    .symbol {
+      display: grid;
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 18px;
+      place-items: center;
+      border: 1px solid rgba(255, 225, 157, .6);
+      border-radius: 50%;
+      color: #ffd783;
+      font: 400 38px/1 serif;
+      background: rgba(255,255,255,.07);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #ffd98b;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font: 400 clamp(40px, 7vw, 66px)/1.05 "DM Serif Display", Georgia, serif;
+    }
+
+    .hero p:last-child {
+      max-width: 590px;
+      margin: 18px auto 0;
+      color: #f6e8dd;
+      font-size: 17px;
+    }
+
+    main { padding: 44px 52px 52px; }
+
+    .welcome {
+      margin: 0 0 30px;
+      font-size: 17px;
+    }
+
+    .highlight {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 28px 0 38px;
+    }
+
+    .highlight-card {
+      padding: 20px 22px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fffaf0;
+    }
+
+    .label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--maroon);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .highlight-card strong { font-size: 16px; }
+
+    section {
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      margin: 0 0 13px;
+      color: var(--maroon-dark);
+      font: 400 29px/1.2 "DM Serif Display", Georgia, serif;
+    }
+
+    h2 span { font-family: "DM Sans", sans-serif; font-size: 23px; }
+
+    p { margin: 0 0 15px; }
+
+    .location-button,
+    .tracker-button {
+      display: inline-flex;
+      gap: 9px;
+      align-items: center;
+      margin-top: 4px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .location-button { background: var(--green); }
+    .tracker-button { background: var(--maroon); }
+
+    .location-button:hover,
+    .tracker-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(75, 27, 24, .18);
+    }
+
+    .areas,
+    .tracker-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 22px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .areas li,
+    .tracker-list li {
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fffdf8;
+    }
+
+    .contribution {
+      margin: 23px 0;
+      padding: 25px;
+      border-left: 5px solid var(--gold);
+      border-radius: 0 14px 14px 0;
+      background: linear-gradient(90deg, #fff5da, #fffbf2);
+    }
+
+    .amount {
+      color: var(--maroon);
+      font: 400 38px/1.1 "DM Serif Display", Georgia, serif;
+    }
+
+    .zelle {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 9px 14px;
+      border: 1px dashed #c58f2c;
+      border-radius: 8px;
+      background: white;
+      font-weight: 700;
+    }
+
+    .closing {
+      padding: 32px;
+      border-radius: 16px;
+      color: white;
+      text-align: center;
+      background: linear-gradient(120deg, var(--maroon-dark), var(--maroon));
+    }
+
+    .closing p { margin: 0; }
+    .closing strong { display: block; margin-top: 14px; color: #ffda8b; font-size: 20px; }
+
+    footer {
+      padding: 18px;
+      color: #7e6861;
+      text-align: center;
+      font-size: 13px;
+      background: #f8efe2;
+    }
+
+    @media (max-width: 650px) {
+      .page { width: min(100% - 18px, 920px); margin: 9px auto; border-radius: 16px; }
+      .hero { padding: 42px 22px 36px; }
+      main { padding: 30px 22px 34px; }
+      .highlight, .areas, .tracker-list { grid-template-columns: 1fr; }
+      .closing { padding: 25px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <header class="hero">
+      <div class="symbol" aria-hidden="true">ॐ</div>
+      <p class="eyebrow">Community Celebration</p>
+      <h1>Ganesh Chaturthi 2026</h1>
+      <p>A five-day celebration made possible by the participation, support, and generosity of our community.</p>
+    </header>
+
+    <main>
+      <p class="welcome"><strong>🙏 Hi everyone,</strong><br>Welcome to all the families who recently joined the group! We wanted to share an update on the progress of our Ganesh Chaturthi 2026 celebration.</p>
+
+      <div class="highlight">
+        <div class="highlight-card">
+          <span class="label">Celebration Dates</span>
+          <strong>Monday, September 14 – Friday, September 18, 2026</strong>
+        </div>
+        <div class="highlight-card">
+          <span class="label">Current Status</span>
+          <strong>HOA approved · Location finalized</strong>
+        </div>
+      </div>
+
+      <section>
+        <h2><span>📅</span> Celebration Update</h2>
+        <p>We have received HOA approval for the five-day celebration. Since many families preferred having the celebration closer to the weekend, this schedule allows the grand finale to be held on Friday, making it easier for everyone to participate.</p>
+        <p>The township permit and insurance process is almost complete, and the event location has been finalized.</p>
+        <a class="location-button" href="https://maps.app.goo.gl/zS3GztgSYCr88B4C8?g_st=iw" target="_blank" rel="noopener noreferrer">📍 View Event Location</a>
+      </section>
+
+      <section>
+        <h2><span>🤝</span> Community Participation</h2>
+        <p>Now that the main arrangements are in place, we are moving forward with the remaining activities. A poll has already been posted to identify families who can take responsibility for the following areas:</p>
+        <ul class="areas">
+          <li>🙏 Ganesh Murthy selection and purchase</li>
+          <li>🎉 Decorations</li>
+          <li>🍛 Food and Prasadam</li>
+          <li>💰 Sponsorship</li>
+          <li>🎭 Cultural Activities</li>
+          <li>💡 Lighting</li>
+        </ul>
+        <p>The poll is still open. If you recently joined and cannot see the poll, please reply in the group or contact one of the organizers with the area or areas where you would like to participate.</p>
+        <p>We are looking for up to four coordinators in each area who can take ownership, organize their teams, and work together to make the celebration successful.</p>
+      </section>
+
+      <section>
+        <h2><span>💵</span> Family Contribution</h2>
+        <p>To help cover the Ganesh Murthy, decorations, food, permits, insurance, and other event expenses, we request a minimum contribution from each family. Families who would like to contribute more are most welcome.</p>
+        <div class="contribution">
+          <span class="label">Minimum Contribution</span>
+          <div class="amount">$90 per family</div>
+          <div class="zelle">Zelle: 214-991-8912</div>
+          <p style="margin: 10px 0 0; color: var(--muted);">Please include your family name in the payment note.</p>
+        </div>
+        <p>Families interested in sponsoring a specific item or donating products or services are also welcome. Please contact one of the organizers with the details.</p>
+      </section>
+
+      <section>
+        <h2><span>📊</span> Community Finance &amp; Planning Tracker</h2>
+        <p>We have created a view-only tracker where everyone can check:</p>
+        <ul class="tracker-list">
+          <li>✓ Overall financial summary</li>
+          <li>✓ Contributions received</li>
+          <li>✓ Event expenses</li>
+          <li>✓ Available and remaining balance</li>
+          <li>✓ Task responsibilities and progress</li>
+          <li>✓ Donations and sponsorships</li>
+        </ul>
+        <a class="tracker-button" href="https://www.dropbox.com/scl/fi/kv11byr0gtei9if82qat7/Ganesh_Chaturthi_2026_Simple_Treasury.xlsx?rlkey=ked4tlw7us3amxmlq60yxpf4c&amp;st=jnzu8w55&amp;e=2&amp;dl=0" target="_blank" rel="noopener noreferrer">🔗 View Community Tracker</a>
+        <p style="margin-top: 18px;">The tracker will be updated regularly. If you notice any missing or incorrect information, please contact one of the organizers or Treasury team members.</p>
+      </section>
+
+      <div class="closing">
+        <p>This is our community celebration, and everyone’s participation, support, and generosity will help make it joyful, well-organized, and memorable for all our families.</p>
+        <strong>Thank you! 🙏🐘</strong>
+      </div>
+    </main>
+
+    <footer>Ganesh Chaturthi 2026 · Community Communication</footer>
+  </article>
+</body>
+</html>
